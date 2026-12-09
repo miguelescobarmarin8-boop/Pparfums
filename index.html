@@ -47,8 +47,8 @@ h1{margin:0;font:500 clamp(30px,8vw,42px)/1.1 var(--serif);letter-spacing:-.01em
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 14px;padding:14px 0 40px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}@media(min-width:980px){.grid{grid-template-columns:repeat(4,1fr)}}
 .card{background:none;border:0;padding:0;text-align:left;cursor:pointer;display:block;width:100%}
-.pic{background:var(--pic);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:12px;transition:filter .2s}.card:hover .pic{filter:brightness(.96)}
-.pic img{width:100%;height:100%;object-fit:contain}.pic svg{height:74%;width:auto}
+.pic{position:relative;background:var(--pic);border:1px solid var(--line);aspect-ratio:4/5;overflow:hidden;border-radius:12px;transition:filter .2s}.card:hover .pic{filter:brightness(.96)}
+.pic img,.pic svg{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;display:block}.pic svg{top:8%;height:84%}
 .mk{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:10px}.nm{font:500 14px/1.3 var(--f);margin-top:2px}.pr{color:var(--mute);font-size:13px;margin-top:3px}.ann{margin-top:14px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:center;border:1px solid var(--line);border-radius:99px;padding:9px 12px}.fl{display:block;font-size:12px;color:var(--mute);margin:12px 0 4px}
 .empty{padding:50px 0;text-align:center;color:var(--mute)}
 footer{border-top:1px solid var(--line);color:var(--mute);text-align:center;padding:24px 16px;font-size:13px}
@@ -78,7 +78,7 @@ h4{margin:20px 0 4px;font:500 12px var(--f);letter-spacing:.12em;text-transform:
 #pv{padding-bottom:140px}
 #pv .crumb{flex-wrap:wrap;margin-top:22px}
 .pvpic{aspect-ratio:auto;height:min(380px,88vw);border-radius:16px}
-.pvpic svg{height:80%}
+.pvpic svg{top:6%;height:88%}
 .pvname{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:22px}
 .pvname h2{margin:0;font:500 26px/1.2 var(--serif)}
 .shr{width:42px;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
@@ -228,6 +228,7 @@ document.addEventListener("click",e=>{
  const t=e.target.closest("button,a,.ov"); 
  if(!t||!(t.closest(".dd")||t.id==="bc1"||t.id==="bo1")){["#ddc","#ddo"].forEach(x=>$(x).classList.remove("on"));}
  if(!t)return;
+ if(t.id==="ov"&&e.target.id!=="ov")return;
  if(t.id==="send"){if(hasDel()&&!ad.c.trim()){e.preventDefault();$("#cmsg").textContent="Poné la calle y el número para el delivery.";$("#ad_c").focus();}}
  else if(t.id==="bc1")menu("#ddc");else if(t.id==="bo1")menu("#ddo");
  else if(t.dataset.cat){st.cat=t.dataset.cat;render();if(/^#perfume-/.test(location.hash))location.hash="top";}
